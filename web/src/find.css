@@ -1,0 +1,267 @@
+/* A fishing light on the night sea: lit when the package is there, dark when it is not. The words always say it too. */
+.find {
+  --sea: #0f3d52;
+  --deep: #0a2f42;
+  --lamp: #ffcb6b;
+  --foam: #e6f1f1;
+  --ink: #0b2b3a;
+  --line: #9dbcc2;
+  --edge: clamp(1.25rem, 6vw, 5rem);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--foam);
+  color: var(--ink);
+  font:
+    1rem / 1.6 system-ui,
+    "Hiragino Sans",
+    "Noto Sans CJK JP",
+    "Noto Sans JP",
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.find header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+  align-items: end;
+  justify-content: space-between;
+  padding: 1.25rem var(--edge);
+}
+.find form {
+  flex: 1 1 22rem;
+  max-width: 40rem;
+}
+.find label,
+.find legend {
+  font-size: 0.875rem;
+  padding: 0;
+}
+.find .ask {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+.find input,
+.find button {
+  font: inherit;
+  color: inherit;
+}
+.find input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0.8rem;
+  font-size: 1.125rem;
+  background: #fff;
+  border: 1px solid #55808d;
+  border-radius: 4px;
+}
+.find .ask button {
+  padding: 0 1.4rem;
+  color: #fff;
+  background: var(--sea);
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.find fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.find fieldset button {
+  margin-right: 1rem;
+  padding: 0.3rem 0;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+.find fieldset button[aria-pressed="true"] {
+  font-weight: 600;
+  border-color: currentcolor;
+}
+.find :focus-visible {
+  outline: 3px solid #9a5b00;
+  outline-offset: 2px;
+}
+
+.find .heard {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.find .answer {
+  word-break: auto-phrase; /* Japanese breaks between phrases, not inside a word */
+  position: relative;
+  overflow-x: clip; /* the glow is wider than the margin of a phone */
+  padding: clamp(2rem, 6vw, 4rem) var(--edge) 9rem;
+  color: #fff;
+  background: linear-gradient(var(--deep), var(--sea) calc(100% - 5rem), #17546b calc(100% - 5rem), #0c3547);
+}
+.find .asked {
+  margin: 0;
+  font-size: 1.25rem;
+}
+.find h1 {
+  max-width: 22ch;
+  margin: 0.25rem 0 1.75rem;
+  font:
+    600 clamp(2rem, 5.5vw, 4rem) / 1.12 Optima,
+    Candara,
+    "Hiragino Sans",
+    "Noto Sans CJK JP",
+    "Noto Sans JP",
+    sans-serif;
+  text-wrap: balance;
+}
+.find .advice {
+  max-width: 45ch;
+  margin: 0 0 1.5rem;
+  font-size: 1.25rem;
+}
+.find .use {
+  margin: 0 0 1.25rem;
+}
+.find .use > div {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0 1rem;
+  align-items: baseline;
+}
+.find .use dt {
+  color: #c4dbe1;
+}
+.find h2.eco {
+  margin: 0;
+  font-size: 1.125rem;
+}
+.find .use dd {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+.find .use dd.quiet,
+.find .use .quiet {
+  font-size: 1rem;
+  color: #c4dbe1;
+}
+.find .use ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.find .because {
+  max-width: 75ch;
+  margin-bottom: 1.5rem;
+}
+.find .because h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+.find pre {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  white-space: pre-wrap;
+  background: rgb(0 0 0 / 0.22);
+  border-radius: 4px;
+}
+.find .source {
+  margin: 1.75rem 0 0;
+  color: #c4dbe1;
+}
+
+/* The light sits on the line where the sea begins, 5rem from the bottom */
+.find .horizon {
+  position: absolute;
+  right: clamp(2rem, 14vw, 12rem);
+  bottom: 5rem;
+  width: 0;
+  height: 0;
+}
+.find .yes .horizon::before,
+.find .declared .horizon::before,
+.find .outside .horizon::before,
+.find .outsideUnsure .horizon::before {
+  content: "";
+  position: absolute;
+  left: -5rem;
+  bottom: -5rem;
+  width: 10rem;
+  height: 10rem;
+  background: radial-gradient(circle, #fff6df 0 4%, var(--lamp) 5% 7%, rgb(255 203 107 / 0.35) 9%, transparent 60%);
+  animation: kindle 0.7s ease-out;
+}
+.find .yes .horizon::after {
+  content: "";
+  position: absolute;
+  left: -0.35rem;
+  top: 0.4rem;
+  width: 0.7rem;
+  height: 4rem;
+  background: repeating-linear-gradient(var(--lamp) 0 0.2rem, transparent 0.2rem 0.65rem);
+  mask-image: linear-gradient(#000, transparent);
+}
+.find .outside .horizon::before,
+.find .outsideUnsure .horizon::before,
+.find .declared .horizon::before {
+  scale: 0.55;
+}
+@keyframes kindle {
+  from {
+    opacity: 0;
+  }
+}
+
+.find .more {
+  padding: 1rem var(--edge) 4rem;
+}
+.find details {
+  max-width: 80ch;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.find summary {
+  font-size: 1.125rem;
+  cursor: pointer;
+}
+.find .more h2 {
+  margin: 1rem 0 0;
+  font-size: 1rem;
+}
+.find .more h2 .quiet {
+  font-weight: 400;
+}
+.find .more ul,
+.find .because ul {
+  margin: 0.25rem 0 0.75rem;
+  padding-left: 1.25rem;
+}
+.find .more pre {
+  background: #d3e4e5;
+}
+.find .save {
+  margin: 1.5rem 0 0;
+}
+.find .save a {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.25rem 0;
+  color: var(--sea);
+  font-weight: 700;
+}
+
+@media (max-width: 34rem) {
+  .find .use > div {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .find .horizon::before {
+    animation: none;
+  }
+}

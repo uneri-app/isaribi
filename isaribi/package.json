@@ -1,0 +1,13 @@
+{
+  "name": "isaribi",
+  "version": "0.1.0",
+  "description": "Find where a package is used in your repo — across npm, Cargo and Maven — and write one SBOM (CycloneDX or SPDX). Local only: reads manifests and lockfiles, sends nothing.",
+  "homepage": "https://github.com/uneri-app/isaribi#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/uneri-app/isaribi.git" },
+  "bugs": "https://github.com/uneri-app/isaribi/issues",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": { "isaribi": "cli.mjs" },
+  "files": ["README.md", "cli.mjs", "web/", "LICENSE", "NOTICE", "THIRD-PARTY-LICENSES.txt"],
+  "engines": { "node": ">=20" }
+}

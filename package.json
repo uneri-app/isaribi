@@ -1,0 +1,27 @@
+{
+  "name": "isaribi",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/*.test.mts\"",
+    "md:lint": "dprint check",
+    "md:fmt": "dprint fmt",
+    "js:lint": "biome check src test web/src build.mts",
+    "js:fmt": "biome format --write src test web/src build.mts",
+    "build": "node build.mts"
+  },
+  "dependencies": {
+    "smol-toml": "1.9.1",
+    "spdx-license-ids": "3.0.24",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "esbuild": "0.28.2"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}
