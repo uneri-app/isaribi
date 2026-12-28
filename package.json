@@ -7,8 +7,8 @@
     "test": "node --test \"test/*.test.mts\"",
     "md:lint": "dprint check",
     "md:fmt": "dprint fmt",
-    "js:lint": "biome check src test web/src build.mts",
-    "js:fmt": "biome format --write src test web/src build.mts",
+    "js:lint": "biome check src test web/src build.mts scripts",
+    "js:fmt": "biome format --write src test web/src build.mts scripts",
     "build": "node build.mts"
   },
   "dependencies": {

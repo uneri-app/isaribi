@@ -17,12 +17,12 @@ This is an early version. The commands and their output may still change.
 You need [Node.js](https://nodejs.org) 20 or later. Run it inside your repository:
 
 ```sh
-npx isaribi                      # open the answer in the browser
-npx isaribi find axios           # answer in the terminal
-npx isaribi find axios@1.14.1    # ask about one version
+npx @uneri-app/isaribi                      # open the answer in the browser
+npx @uneri-app/isaribi find axios           # answer in the terminal
+npx @uneri-app/isaribi find axios@1.14.1    # ask about one version
 ```
 
-To type `isaribi` alone, as in the examples below, install it with `npm install -g isaribi`. `isaribi --help` lists the options.
+To type `isaribi` alone, as in the examples below, install it with `npm install -g @uneri-app/isaribi`. `isaribi --help` lists the options.
 
 ## Supported package managers
 
@@ -77,7 +77,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: npx --yes isaribi@<version> find npm:axios@1.14.1 --fail-on-any
+      - run: npx --yes @uneri-app/isaribi@<version> find npm:axios@1.14.1 --fail-on-any
 ```
 
 ## SBOM
@@ -127,8 +127,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: |
-          npx --yes isaribi@<version> sbom --ref "$TAG" --author "Example Inc." -o sbom.cdx.json
-          npx --yes isaribi@<version> sbom --ref "$TAG" --author "Example Inc." --format spdx -o sbom.spdx.json
+          npx --yes @uneri-app/isaribi@<version> sbom --ref "$TAG" --author "Example Inc." -o sbom.cdx.json
+          npx --yes @uneri-app/isaribi@<version> sbom --ref "$TAG" --author "Example Inc." --format spdx -o sbom.spdx.json
       - run: |
           gh release view "$TAG" || gh release create "$TAG" --verify-tag --generate-notes
           gh release upload "$TAG" sbom.cdx.json sbom.spdx.json --clobber
